@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Python Learnable Chatbot</title>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/brython@3.11.0/brython.min.js"></script>
+</head>
+<body onload="brython()">
+
+<h1>Python Learnable Chatbot</h1>
+
+<input type="text" id="user_input" placeholder="Type something...">
+<button id="send_btn">Send</button>
+
+<p id="bot_response"></p>
+
+<script type="text/python">
+from browser import document, window
+
+# Memory dictionary to store learned responses
+memory = {
+    "hello": "Hi there!",
+    "how are you": "I’m just code, but thanks for asking!",
+    "bye": "Goodbye! Have a great day!"
+}
+
+def runPython(ev):
+    user_text = document["user_input"].value.lower().strip()
+    
+    if user_text in memory:
+        response = memory[user_text]
+    else:
+        response = "I don’t understand that yet. Can you teach me the answer?"
+        # Ask user for input to learn
+        answer = window.prompt(f"What should I reply when you say '{user_text}'?")
+        if answer:
+            memory[user_text] = answer
+            response = f"Thanks! I learned to respond: {answer}"
+    
+    document["bot_response"].text = f"AI: {response}"
+    document["user_input"].value = ""  # clear input after sending
+
+# Bind the button click
+document["send_btn"].bind("click", runPython)
+
+# Enter key triggers the same function
+document["user_input"].bind("keypress", lambda e: runPython(e) if e.keyCode == 13 else None)
+</script>
+
+</body>
+</html>
